@@ -4,49 +4,43 @@ const parcelSchema = new mongoose.Schema(
   {
     trackingId: {
       type: String,
-      required: [true, 'Tracking ID is required'],
+      required: true,
       unique: true,
       trim: true,
     },
     customerId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Customer',
-      required: [true, 'Customer reference is required'],
+      required: true,
     },
     originHubId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Hub',
-      required: [true, 'Origin hub reference is required'],
+      required: true,
     },
     destinationCity: {
       type: String,
-      required: [true, 'Destination city is required'],
+      required: true,
       trim: true,
     },
     weightKg: {
       type: Number,
-      required: [true, 'Weight is required'],
-      min: [0.1, 'Weight must be at least 0.1 kg'],
-      max: [30, 'Weight cannot exceed 30 kg'],
+      required: true,
+      min: 0.1,
+      max: 30,
     },
     serviceType: {
       type: String,
-      enum: {
-        values: ['standard', 'express'],
-        message: 'Service type must be standard or express',
-      },
+      enum: ['standard', 'express'],
       default: 'standard',
     },
     charge: {
       type: Number,
-      min: [0, 'Charge cannot be negative'],
+      min: 0,
     },
     status: {
       type: String,
-      enum: {
-        values: ['booked', 'in-transit', 'out-for-delivery', 'delivered', 'cancelled'],
-        message: 'Invalid parcel status',
-      },
+      enum: ['booked', 'in-transit', 'out-for-delivery', 'delivered', 'cancelled'],
       default: 'booked',
     },
   },

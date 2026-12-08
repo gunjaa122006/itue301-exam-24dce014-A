@@ -4,18 +4,18 @@ const hubSchema = new mongoose.Schema(
   {
     name: {
       type: String,
-      required: [true, 'Hub name is required'],
+      required: true,
       trim: true,
     },
     city: {
       type: String,
-      required: [true, 'City is required'],
+      required: true,
       trim: true,
     },
     pincode: {
       type: String,
-      required: [true, 'Pincode is required'],
-      match: [/^\d{6}$/, 'Pincode must be a 6-digit number'],
+      required: true,
+      match: /^\d{6}$/,
     },
     isOperational: {
       type: Boolean,

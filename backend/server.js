@@ -2,7 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
-const connectDB = require('./config/db');
+const mongoose = require('mongoose');
 const requestLogger = require('./middleware/requestLogger');
 const notFoundHandler = require('./middleware/notFoundHandler');
 const errorHandler = require('./middleware/errorHandler');
@@ -28,12 +28,20 @@ app.use('/api/v1/parcels', parcelRoutes);
 
 // 404 handler for unknown routes & global error handler registered last
 app.use(notFoundHandler);
-app.use(errorHandler);
+app.use((err, req, res, next) => errorHandler(err, req, res, next));
 
 const PORT = process.env.PORT || 5000;
+const MONGO_URI = process.env.MONGO_URI;
 
-connectDB()
+if (!MONGO_URI) {
+  console.error('MONGO_URI is not defined in environment variables');
+  process.exit(1);
+}
+
+mongoose
+  .connect(MONGO_URI)
   .then(() => {
+    console.log(`MongoDB connected: ${mongoose.connection.host}/${mongoose.connection.name}`);
     app.listen(PORT, () => {
       console.log(`SwiftParcel API running on http://localhost:${PORT}`);
     });
