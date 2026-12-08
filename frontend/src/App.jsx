@@ -47,6 +47,9 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <footer className="app-footer">
+            SwiftParcel Regional Courier Portal · Operated by Gunja Bhatt (24DCE014)
+          </footer>
         </div>
       </BrowserRouter>
     </AuthProvider>

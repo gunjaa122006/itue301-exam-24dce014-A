@@ -67,13 +67,13 @@ const seedData = async () => {
     if (!existingCustomer) {
       const hashedPassword = await bcrypt.hash('customer123', 10);
       await Customer.create({
-        name: 'Aarav Patel',
+        name: 'Gunja Bhatt',
         email: customerEmail,
         password: hashedPassword,
         phone: '9123456789',
         role: 'customer',
       });
-      console.log('Seeded demo customer: customer@swiftparcel.in / customer123');
+      console.log('Seeded demo customer: Gunja Bhatt (customer@swiftparcel.in / customer123)');
     }
 
     const allHubs = await Hub.find().lean();
