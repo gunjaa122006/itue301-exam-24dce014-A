@@ -137,7 +137,9 @@ router.patch('/:id/cancel', authGuard, async (req, res, next) => {
 router.patch('/:id/status', authGuard, authorize('agent'), async (req, res, next) => {
   try {
     const { status } = req.body;
-    const parcel = await Parcel.findById(req.params.id);
+    const parcel = req.params.id.startsWith('SP')
+      ? await Parcel.findOne({ trackingId: req.params.id })
+      : await Parcel.findById(req.params.id);
 
     if (!parcel) {
       return res.status(404).json({
